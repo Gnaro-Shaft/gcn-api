@@ -30,7 +30,11 @@ const app = express();
   cors()          → autorise le frontend (localhost:5173) à appeler l'API
 */
 app.use(express.json());
-app.use(cors({ origin: "http://localhost:5174" }));
+app.use(
+  cors({
+    origin: ["http://localhost:5174", "https://gcn-dashboard.vercel.app"],
+  }),
+);
 
 // Les routes
 app.use("/api/auth", authRouter);
